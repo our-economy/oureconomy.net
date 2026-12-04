@@ -52,6 +52,7 @@ The website for **Our Economy**: a global movement that invites anyone badly ser
   | the excluded as victims | people looking for a place, or for something different |
 - Say "designed to", not "will", for anything untested (stability, 20-hour livelihoods). Cite sources for factual claims and check them before publishing.
 - **The Ideas pages** (`/ideas/`): metadata in `src/content/en/ideas.ts`, text in `src/content/en/ideas/<slug>.md`. Every page starts as *Draft*, shows the "in flux" notice, ends with "Questions for you" to start conversations, and has EchoThread comments (`src/components/Comments.tsx`). Things deliberately not done yet are in `docs/BACKLOG.md`.
+- **Keep it accessible (WCAG 2.2 AA).** Every page starts with `SiteNav` (it holds the skip link) and puts all its content, hero included, in one `<main id="main">`. A card that links somewhere links its title, stretched over the card with `after:absolute after:inset-0`, not the whole card. Decorative arrows get `aria-hidden="true"`.
 - Build in small, shippable steps.
 - Plan for many languages and a global audience (i18n-ready text, no US-only assumptions), but don't add translation machinery until there's a second language to ship.
 - Keep the stack simple and cheap to host. Prefer open source.
