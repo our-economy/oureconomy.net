@@ -17,7 +17,7 @@ export default function IdeasIndex() {
   return (
     <>
       <SiteNav />
-      <main className={`${container} py-12 sm:py-16`}>
+      <main id="main" className={`${container} py-12 sm:py-16`}>
         <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-balance">
           {t.index.heading}
         </h1>
@@ -35,21 +35,23 @@ export default function IdeasIndex() {
               {ideas
                 .filter((idea) => idea.group === group)
                 .map((idea) => (
-                  <li key={idea.slug}>
-                    <Link
-                      href={`/ideas/${idea.slug}`}
-                      className="block rounded-xl border border-rule bg-paper p-5 transition-colors hover:bg-paper-2"
-                    >
-                      <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <span className="text-lg font-semibold text-accent">
-                          {idea.title}
-                        </span>
-                        <StatusTag status={idea.status} />
-                      </span>
-                      <span className="mt-1 block leading-relaxed text-muted">
-                        {idea.summary}
-                      </span>
-                    </Link>
+                  <li
+                    key={idea.slug}
+                    className="relative rounded-xl border border-rule bg-paper p-5 transition-colors hover:bg-paper-2"
+                  >
+                    {/* Only the title is the link (named by the title alone);
+                        its ::after stretches over the card to keep the whole
+                        card clickable. */}
+                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <Link
+                        href={`/ideas/${idea.slug}`}
+                        className="text-lg font-semibold text-accent after:absolute after:inset-0 after:rounded-xl"
+                      >
+                        {idea.title}
+                      </Link>
+                      <StatusTag status={idea.status} />
+                    </p>
+                    <p className="mt-1 leading-relaxed text-muted">{idea.summary}</p>
                   </li>
                 ))}
             </ul>

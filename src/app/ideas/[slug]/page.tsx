@@ -55,10 +55,10 @@ export default async function IdeaPage({ params }: PageProps<"/ideas/[slug]">) {
   return (
     <>
       <SiteNav />
-      <main className={`${container} py-12 sm:py-16`}>
+      <main id="main" className={`${container} py-12 sm:py-16`}>
         <p>
           <Link href="/ideas" className="text-accent underline underline-offset-4">
-            ← {t.back}
+            <span aria-hidden="true">←</span> {t.back}
           </Link>
         </p>
         <article className="mt-6">

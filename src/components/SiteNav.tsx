@@ -6,6 +6,15 @@ export const container = "mx-auto w-full max-w-3xl px-4 sm:px-6";
 
 export function SiteNav() {
   return (
+    <>
+    {/* Lets keyboard and screen reader users jump past the menu. Hidden
+        until it receives focus. Every page's <main> carries id="main". */}
+    <a
+      href="#main"
+      className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-3 focus:font-semibold focus:text-accent-ink"
+    >
+      {en.skipToContent}
+    </a>
     <header className="border-b border-rule">
       <nav
         aria-label="Site"
@@ -28,5 +37,6 @@ export function SiteNav() {
         </ul>
       </nav>
     </header>
+    </>
   );
 }
