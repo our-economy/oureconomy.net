@@ -50,6 +50,14 @@ body {
   outline-offset: 3px;
 }
 
+/* The EchoThread comment box removes the browser's focus outline (with a
+   rule of its own, hence !important), leaving keyboard users no sign that
+   they are in it. */
+#echothread [contenteditable]:focus-visible {
+  outline: 3px solid var(--accent) !important;
+  outline-offset: 2px;
+}
+
 /* Text written in Markdown (the Ideas pages). */
 .prose-page {
   font-size: 1.125rem;

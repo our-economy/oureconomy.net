@@ -31,6 +31,9 @@ export default function Home() {
   return (
     <>
       <SiteNav />
+      {/* The hero sits inside <main>: it holds the core offer, so jumping
+          to the main content must not skip it. */}
+      <main id="main">
       <header className="border-b border-rule">
         <div className={`${container} py-16 sm:py-24`}>
           <h1 className="text-5xl sm:text-7xl font-bold tracking-tight text-balance">
@@ -48,7 +51,6 @@ export default function Home() {
         </div>
       </header>
 
-      <main>
         <section aria-labelledby="why" className={`${container} py-14 sm:py-20`}>
           <h2 id="why" className={sectionHeading}>
             {t.why.heading}
@@ -67,16 +69,22 @@ export default function Home() {
             </h2>
             <ul className="grid gap-6 sm:grid-cols-2">
               {t.ideas.items.map((item) => (
-                <li key={item.title}>
-                  <Link
-                    href={item.href}
-                    className="group block rounded-xl border border-rule bg-paper p-5 transition-colors hover:border-accent"
-                  >
-                    <h3 className="text-lg font-semibold text-accent group-hover:underline underline-offset-4">
-                      {item.title} →
-                    </h3>
-                    <p className="mt-1 leading-relaxed text-muted">{item.body}</p>
-                  </Link>
+                <li
+                  key={item.title}
+                  className="group relative rounded-xl border border-rule bg-paper p-5 transition-colors hover:border-accent"
+                >
+                  {/* Only the title is the link, so a screen reader names it by
+                      the title alone; its ::after stretches over the card to
+                      keep the whole card clickable. */}
+                  <h3 className="text-lg font-semibold text-accent">
+                    <Link
+                      href={item.href}
+                      className="underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-xl"
+                    >
+                      {item.title} <span aria-hidden="true">→</span>
+                    </Link>
+                  </h3>
+                  <p className="mt-1 leading-relaxed text-muted">{item.body}</p>
                 </li>
               ))}
             </ul>
@@ -86,7 +94,7 @@ export default function Home() {
                 href="/ideas"
                 className="font-semibold text-accent underline underline-offset-4"
               >
-                {t.ideas.moreCta} →
+                {t.ideas.moreCta} <span aria-hidden="true">→</span>
               </Link>
             </p>
           </div>
@@ -126,7 +134,7 @@ export default function Home() {
                     href={step.href}
                     className="mt-4 font-semibold text-accent underline underline-offset-4"
                   >
-                    {step.cta} →
+                    {step.cta} <span aria-hidden="true">→</span>
                   </a>
                 </li>
               ))}

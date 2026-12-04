@@ -13,6 +13,7 @@ export const links = {
 };
 
 export const en = {
+  skipToContent: "Skip to main content",
   meta: {
     title: "Our Economy. Everyone's in.",
     description:
