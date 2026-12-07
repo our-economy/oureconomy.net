@@ -2,6 +2,12 @@
 
 Newest first. Each entry says what was decided and why, so later sessions don't reopen settled questions without a reason.
 
+## 2026-12-07: A blog section, starting with an opinion post
+
+**Decision:** The site has a blog at `/blog/` for dated posts: opinions, updates and experiment results. Metadata in `src/content/en/blog.ts` (newest first), text in `src/content/en/blog/<slug>.md`, rendered by `src/app/blog/`. Posts have a date instead of a Draft status, no "in flux" notice, and EchoThread comments like the Ideas pages. "Blog" is in the site menu. The first post is "Stop complaining about capitalism".
+
+**Why:** The Ideas pages are living descriptions of what we're building; some writing is better as a dated piece with a point of view. Posts can be sharper in tone than the Ideas pages (the first one names "capitalism" and says it has real problems), but they still follow "we build; we don't take": they invite people to build, not to blame or leave the main economy. Facts in posts are cited inline and checked before publishing.
+
 ## 2026-11-27: New Economy Hub is one of our projects, open to every group
 
 **Decision:** The site presents neweconomyhub.net as one of Our Economy's projects: a section on `/ideas/where-we-fit/` ("Helping the family find each other") and a "Help map the wider family" card under "What you can do today" on the home page. Its repo moved into the org as `our-economy/neweconomyhub.net` (from `pinodeca/new-economy-hub`), and it now has the same licenses as this repo (AGPL-3.0 code, CC BY-SA 4.0 content).

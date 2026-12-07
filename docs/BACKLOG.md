@@ -52,7 +52,6 @@ No dates beyond the first ~90 days (BRIEF §9: 100 founding members, charter v0.
 - **EchoThread facts (checked November 2026):** the default sort order is "Best" and can't be changed by the site owner (readers can switch to newest, oldest, most liked or most replied). Guest comments are a per-site setting ("Allow guest comments"). The widget only runs on the domains in "Allowed domains": PR preview sites need their address added to show comments. Free Hobby plan for new accounts: about 5,000 page views and 50 approved comments a month. Moderating through the API needs Starter.
 - **Clean-up:** remove the PR #5 preview address (`happy-coast-0d9ea8c1e-5.westus2.4.azurestaticapps.net`) from EchoThread's Allowed domains if it was added.
 - **A roadmap page**, once there's a group to decide stages with.
-- **A blog or news section** for dated updates ("we ran this experiment, here's what happened").
 - **Translations** of the Ideas pages (add `src/content/<lang>/`), once there's a second language to ship.
 
 ## Discord

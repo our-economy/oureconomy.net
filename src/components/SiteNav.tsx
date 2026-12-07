@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { en } from "@/content/en";
 import { ideasText } from "@/content/en/ideas";
+import { blogText } from "@/content/en/blog";
 
 export const container = "mx-auto w-full max-w-3xl px-4 sm:px-6";
 
@@ -32,6 +33,11 @@ export function SiteNav() {
           <li>
             <Link href="/ideas" className="underline-offset-4 hover:underline">
               {ideasText.nav.ideas}
+            </Link>
+          </li>
+          <li>
+            <Link href="/blog" className="underline-offset-4 hover:underline">
+              {blogText.nav}
             </Link>
           </li>
         </ul>
