@@ -30,7 +30,7 @@ The website for **Our Economy**: a global movement that invites anyone badly ser
 
 ## Code layout and commands
 - Next.js (App Router), `output: "export"`: a fully static site, built to `out/`. Tailwind CSS 4.
-- Home page text: `src/content/en.ts`; the page: `src/app/page.tsx`. Ideas pages: `src/content/en/ideas.ts` + `src/content/en/ideas/*.md`, rendered by `src/app/ideas/`. Colors: `src/app/globals.css`.
+- Home page text: `src/content/en.ts`; the page: `src/app/page.tsx`. Ideas pages: `src/content/en/ideas.ts` + `src/content/en/ideas/*.md`, rendered by `src/app/ideas/`. Blog posts: `src/content/en/blog.ts` + `src/content/en/blog/*.md`, rendered by `src/app/blog/`. Colors: `src/app/globals.css`.
 - `npm run dev` (local server), `npm run lint`, `npm run build`. CI runs lint and build on every pull request.
 - Hosting: Azure Static Web Apps, deployed on every push to `main`, with a preview site per PR. Main address `https://oureconomy.net`. Details and gotchas: `docs/INFRASTRUCTURE.md`.
 
